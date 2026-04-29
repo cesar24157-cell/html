@@ -14,3 +14,28 @@ async function cargarDatos() {
 
 // Llamar a la función apenas cargue la página
 cargarDatos();
+
+// Reemplaza esta URL por la que te dio Render para tu API
+const miApiUrl = "https://mi-api-hola-87yb.onrender.com/datos";
+
+// Función para ir a buscar los datos
+async function traerDatosDeLaBase() {
+    try {
+        // 1. Pedir datos a la API
+        const respuesta = await fetch(miApiUrl);
+        
+        // 2. Convertir la respuesta a un formato que JS entienda
+        const datos = await respuesta.json();
+        
+        // 3. Poner el texto en el h2 con id "display"
+        // (Asegúrate de que tu API envíe una propiedad llamada 'texto')
+        document.getElementById("display").innerText = datos.texto;
+
+    } catch (error) {
+        console.error("Error al conectar:", error);
+        document.getElementById("display").innerText = "Error de conexión";
+    }
+}
+
+// Ejecutar la función apenas cargue la página
+traerDatosDeLaBase();
