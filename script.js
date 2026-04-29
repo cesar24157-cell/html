@@ -39,3 +39,10 @@ async function traerDatosDeLaBase() {
 
 // Ejecutar la función apenas cargue la página
 traerDatosDeLaBase();
+
+
+
+// Esta función se ejecuta cada 3 segundos (3000 milisegundos)
+setInterval(() => {
+    obtenerDatos(); // Llama a la función que hace el fetch a tu API
+}, 3000);
